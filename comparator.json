@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SnakeInBox.snake_dim_nine_ge_191",
+    "SnakeInBox.snake_dim_nine_lower_bound"
+  ],
+  "definition_names": [
+    "SnakeInBox.Hypercube",
+    "SnakeInBox.IsSnakeInGraphOfLength",
+    "SnakeInBox.LongestSnakeInGraph",
+    "SnakeInBox.LongestSnakeInTheBox"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

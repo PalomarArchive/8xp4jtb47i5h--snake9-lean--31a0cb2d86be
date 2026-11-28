@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Snake-in-the-box: a snake of length 191 in the 9-cube"
+  description: >-
+    A Lean 4 proof that the 9-dimensional hypercube contains a snake (an induced path) of length
+    191, the record of Orland, Fagan, Tarquini, Passaro, Manko, Heyes, Gruen, Butbaia, Tan and
+    Gukov (arXiv:2607.15270, 2026), which improved Wynn's 2012 record of 190. Dimension 9 is the
+    smallest dimension in which the maximum snake length is unknown. The proof also gives the
+    Formal Conjectures statement snake_dim_nine_lower_bound (190 ≤ LongestSnakeInTheBox 9). The
+    snake is one of the published record snakes; its 192 vertices are checked by the Lean kernel
+    to be distinct, with consecutive vertices adjacent and no other two adjacent.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "94B25"]
+
+sources:
+  - title: "New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction"
+    authors:
+      - "Paul Orland"
+      - "Lucas Fagan"
+      - "Michele Tarquini"
+      - "Davide Passaro"
+      - "Maksymilian Manko"
+      - "Elli Heyes"
+      - "Angus Gruen"
+      - "Giorgi Butbaia"
+      - "Justin Tan"
+      - "Sergei Gukov"
+    id: "arXiv:2607.15270"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.15270"
+    relationship: "formalizes"
+    note: >-
+      Source of the record length 191 and of the witness snake: the first row of
+      record_snakes.csv in https://github.com/Math-AI-Caltech/Snake-in-the-Box (the paper's data
+      repository, which states no licence). The vertex list is copied as data, with attribution.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: Wikipedia/SnakeInTheBox.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@2c24ebe7eb2a79b47f9ffcab618cd611c2bc1ea6"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/2c24ebe7eb2a79b47f9ffcab618cd611c2bc1ea6/FormalConjectures/Wikipedia/SnakeInTheBox.lean"
+    relationship: "other"
+    note: >-
+      Source of the definitions Hypercube, IsSnakeInGraphOfLength, LongestSnakeInGraph and
+      LongestSnakeInTheBox and of the statement snake_dim_nine_lower_bound, copied verbatim
+      (Apache License 2.0). The statement carries no proof there. The statement
+      snake_dim_nine_ge_191 is new here and uses the same definitions.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: both statements are proved, with no sorry and only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib and Python. It chose the
+        statement from a systematic comparison of unproved Formal Conjectures statements with all
+        Palomar entries and open Formal Conjectures pull requests, found the newer record in the
+        literature, checked the published witness independently in Python, and wrote the proof,
+        compiling it repeatedly. The agent did not search for the snake.
+      cost:
+        wall_time: "about one hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to find Formal Conjectures statements that are unclaimed and
+        likely to be accepted by Palomar, and to prove them.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    None for snake_dim_nine_lower_bound, which is copied verbatim from Formal Conjectures.
+    snake_dim_nine_ge_191 is an additional statement with the same definitions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions and the Formal Conjectures statement were compared character by character
+    with the file at the commit above. The witness was checked independently in Python (192
+    distinct vertices of Q_9, consecutive ones adjacent, no chords). No independent human
+    mathematical review has been performed.
+
+alignment:
+  namespace: "SnakeInBox"
+  statements:
+    - source: "Record snake of length 191 in Q_9 (arXiv:2607.15270)"
+      lean: "SnakeInBox.snake_dim_nine_ge_191"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated here with the Formal Conjectures definitions."
+    - source: "Formal Conjectures snake_dim_nine_lower_bound (Wynn's 190)"
+      lean: "SnakeInBox.snake_dim_nine_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Copied verbatim; follows from the length-191 snake."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the definitions; P. Orland, L. Fagan, M. Tarquini,
+  D. Passaro, M. Manko, E. Heyes, A. Gruen, G. Butbaia, J. Tan and S. Gukov for the record snake
+  and its published data; Palomar's starter template.
